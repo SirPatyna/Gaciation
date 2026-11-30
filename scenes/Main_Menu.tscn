@@ -1,13 +1,13 @@
-[gd_scene load_steps=4 format=3 uid="uid://crlyjyjlpbnw0"]
+[gd_scene format=3 uid="uid://crlyjyjlpbnw0"]
 
-[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_chr4d"]
+[ext_resource type="Script" uid="uid://dr8x76mxaxj8d" path="res://scripts/main_menu.gd" id="1_chr4d"]
 [ext_resource type="PackedScene" uid="uid://ce14rgv2ig27p" path="res://scenes/options.tscn" id="2_yl6p7"]
 [ext_resource type="PackedScene" uid="uid://c3mpiklbq0shb" path="res://scenes/basic_world.tscn" id="3_2u5mp"]
 
-[node name="Node" type="Node"]
+[node name="Node" type="Node" unique_id=1436804049]
 script = ExtResource("1_chr4d")
 
-[node name="Main_Menu" type="Control" parent="."]
+[node name="Main_Menu" type="Control" parent="." unique_id=1650311453]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -15,12 +15,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Panel" type="Panel" parent="Main_Menu"]
+[node name="Panel" type="Panel" parent="Main_Menu" unique_id=2125642311]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Main_Menu/Panel"]
+[node name="VBoxContainer" type="VBoxContainer" parent="Main_Menu/Panel" unique_id=1024102104]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -36,47 +36,47 @@ grow_vertical = 2
 scale = Vector2(2, 2)
 pivot_offset = Vector2(59.5, 54.5)
 
-[node name="Host" type="Button" parent="Main_Menu/Panel/VBoxContainer"]
+[node name="Host" type="Button" parent="Main_Menu/Panel/VBoxContainer" unique_id=681356306]
 layout_mode = 2
 focus_neighbor_top = NodePath("../Exit")
 text = "Host test map"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Main_Menu/Panel/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="Main_Menu/Panel/VBoxContainer" unique_id=765051364]
 layout_mode = 2
 
-[node name="ip" type="LineEdit" parent="Main_Menu/Panel/VBoxContainer/HBoxContainer"]
+[node name="ip" type="LineEdit" parent="Main_Menu/Panel/VBoxContainer/HBoxContainer" unique_id=1489317662]
 layout_mode = 2
 text = "127.0.0.1"
 placeholder_text = "127.0.0.1"
 alignment = 1
 virtual_keyboard_type = 2
 
-[node name="port" type="LineEdit" parent="Main_Menu/Panel/VBoxContainer/HBoxContainer"]
+[node name="port" type="LineEdit" parent="Main_Menu/Panel/VBoxContainer/HBoxContainer" unique_id=1406011405]
 layout_mode = 2
 text = "21370"
 placeholder_text = "21370"
 alignment = 2
 
-[node name="Join" type="Button" parent="Main_Menu/Panel/VBoxContainer"]
+[node name="Join" type="Button" parent="Main_Menu/Panel/VBoxContainer" unique_id=1719462614]
 layout_mode = 2
 text = "Join"
 
-[node name="Settings" type="Button" parent="Main_Menu/Panel/VBoxContainer"]
+[node name="Settings" type="Button" parent="Main_Menu/Panel/VBoxContainer" unique_id=359950016]
 layout_mode = 2
 toggle_mode = true
 text = "Options"
 
-[node name="Gamerules" type="Button" parent="Main_Menu/Panel/VBoxContainer"]
+[node name="Gamerules" type="Button" parent="Main_Menu/Panel/VBoxContainer" unique_id=1138408767]
 layout_mode = 2
 toggle_mode = true
 text = "Gamerules"
 
-[node name="Exit" type="Button" parent="Main_Menu/Panel/VBoxContainer"]
+[node name="Exit" type="Button" parent="Main_Menu/Panel/VBoxContainer" unique_id=450656769]
 layout_mode = 2
 focus_neighbor_bottom = NodePath("../Host")
 text = "Exit"
 
-[node name="Label" type="Label" parent="Main_Menu/Panel"]
+[node name="Label" type="Label" parent="Main_Menu/Panel" unique_id=2015120722]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -95,14 +95,14 @@ text = "Glaciation"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Options" parent="Main_Menu" instance=ExtResource("2_yl6p7")]
+[node name="Options" parent="Main_Menu" unique_id=1080602365 instance=ExtResource("2_yl6p7")]
 visible = false
 layout_mode = 1
 
-[node name="BasicWorld" parent="." instance=ExtResource("3_2u5mp")]
+[node name="BasicWorld" parent="." unique_id=1488926323 instance=ExtResource("3_2u5mp")]
 
-[node name="MultiplayerSpawner2" type="MultiplayerSpawner" parent="."]
-_spawnable_scenes = PackedStringArray("res://scenes/FPScontroller/FPScontroller.tscn")
+[node name="MultiplayerSpawner2" type="MultiplayerSpawner" parent="." unique_id=89571597]
+_spawnable_scenes = PackedStringArray("uid://dmelq6wcmy6ca")
 spawn_path = NodePath("..")
 
 [connection signal="pressed" from="Main_Menu/Panel/VBoxContainer/Host" to="." method="_on_host_pressed"]
