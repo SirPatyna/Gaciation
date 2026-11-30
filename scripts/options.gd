@@ -3,13 +3,11 @@ extends Control
 @onready var autobhop = $MarginContainer/VBoxContainer/Autobhop
 @onready var fov = $MarginContainer/VBoxContainer/FOV
 @onready var fahrenheit = $MarginContainer/VBoxContainer/Fahrenheit
-@onready var interlace = $MarginContainer/VBoxContainer/Interlace
 
 func _ready():
 	var misc_settings = ConfigFileHandler.load_settings("misc")
-	autobhop.button_pressed = misc_settings.auto_bhop
+	autobhop.button_pressed = misc_settings.autoBhop
 	fahrenheit.button_pressed = misc_settings.fahrenheit
-	interlace.button_pressed = misc_settings.interlace
 	fov.value = misc_settings.fov
 
 func _on_volume_value_changed(value: float) -> void:
@@ -42,7 +40,3 @@ func _on_autobhop_toggled(toggled_on):
 
 func _on_fahrenheit_toggled(toggled_on: bool) -> void:
 	ConfigFileHandler.save_setting("misc", "fahrenheit", toggled_on)
-
-
-func _on_interlace_toggled(toggled_on: bool) -> void:
-	ConfigFileHandler.save_setting("misc", "interlace", toggled_on)

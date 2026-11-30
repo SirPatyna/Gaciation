@@ -7,7 +7,7 @@ var player = 1
 
 @export var friction = 5
 
-@onready var ptr = Engine.physics_ticks_per_second
+@onready var physicsTickRate = Engine.physics_ticks_per_second
 
 
 @export var max_air_jumps = 1
@@ -38,7 +38,7 @@ var player = 1
 @export var scoped = false
 @export var fire_rate = 0.0
 
-var auto_bhop = ConfigFileHandler.load_settings("misc").auto_bhop
+var autoBhop = ConfigFileHandler.load_settings("misc").autoBhop
 
 var direction = Vector3()
 var wish_jump
@@ -49,7 +49,7 @@ var temperature = max_temp
 var refire_timer: int = 0
 var ammo:int = 30
 var reloading: bool = false
-var reolading_timer: int = 20
+var reloadingTimer: int = 0
 
 const MAX_VELOCITY_AIR = 0.6
 const MAX_VELOCITY_GROUND = 6.0
@@ -65,15 +65,16 @@ const JUMP_IMPULSE = sqrt(2 * GRAVITY * 0.85)
 func _enter_tree() -> void:
 	set_multiplayer_authority(str(name).to_int())
 	team = name.to_int()
+	reloadingTimer = Engine.physics_ticks_per_second/3
 
 func _physics_process(_delta):
 	if not is_multiplayer_authority(): return
 	process_input()
 	process_movement()
 	if reloading == true:
-		reolading_timer -= 1
-		if reolading_timer == 0:
-			reolading_timer = 20
+		reloadingTimer -= 1
+		if reloadingTimer == 0:
+			reloadingTimer = physicsTickRate/3
 			ammo += 7
 			%Player_cam/Reload_sound.play()
 			if ammo >= %Weapon.max_ammo:
@@ -95,32 +96,25 @@ func _physics_process(_delta):
 	if is_on_floor():
 		second += 1
 		@warning_ignore("integer_division")
-		if second > ptr/2:
+		if second > physicsTickRate/2:
 			@warning_ignore("integer_division")
-			second -= ptr/2
+			second -= physicsTickRate/2
 			if stamina < stamina_max:
 				stamina += stamina_recover
 		
 	if position.y < -50 : death.rpc()
 
 
-func _process(_delta):
-	#shader_mat.set_uniform_value("time", Engine.get_frames_drawn())
-	%HeadViewModel.position = position #This is also stupid
-	%HeadViewModel.rotation.y = rotation.y
-	%HeadViewModel/Camera3D.rotation.x = %Head.rotation.x
 
 func _ready():
 	if not is_multiplayer_authority():
 		%Weapon.visible = false
-		%Head/SubViewportContainer.visible = false
 		return
 	%Player_cam.set_fov(ConfigFileHandler.load_settings("misc").fov)
 	
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	%Player_cam.current = true
 	%WM.visible = false
-	$Head/SubViewportContainer/SubViewport.size = DisplayServer.screen_get_size()
 
 # Camera
 func _input(event):
@@ -165,7 +159,7 @@ func process_input():
 	
 	# Jumping
 	if is_on_floor():
-		if auto_bhop == true: #If you have abhop on it just checks if you have pressed jump on the floor
+		if autoBhop == true: #If you have abhop on it just checks if you have pressed jump on the floor
 			wish_jump = Input.is_action_pressed("jump")
 		else: #If not you'll have to press it every time
 			wish_jump = Input.is_action_just_pressed("jump")
@@ -218,7 +212,7 @@ func process_movement():
 			wish_jump = false
 			stamina -= stamina_per_jump
 		else:
-			velocity.y -= GRAVITY / ptr
+			velocity.y -= GRAVITY / physicsTickRate
 			velocity = update_velocity_air(wish_dir)
 		air_jumps_left = max_air_jumps
 	else:
@@ -234,7 +228,7 @@ func process_movement():
 			wish_jump = false
 		# Only apply gravity while in the air
 		else:
-			velocity.y -= GRAVITY / ptr
+			velocity.y -= GRAVITY / physicsTickRate
 			velocity = update_velocity_air(wish_dir)
 
 	# Move the player once velocity has been calculated
@@ -246,7 +240,7 @@ func accelerate(wish_dir: Vector3, max_velocity: float):
 	var current_speed = velocity.dot(wish_dir)
 	# How much we accelerate is the difference between the max speed and the current speed
 	# clamped to be between 0 and MAX_ACCELERATION which is intended to stop you from going too fast
-	var add_speed = clamp(max_velocity - current_speed, 0, MAX_ACCELERATION / ptr)
+	var add_speed = clamp(max_velocity - current_speed, 0, MAX_ACCELERATION / physicsTickRate)
 	return velocity + add_speed * wish_dir
 	
 func update_velocity_ground(wish_dir: Vector3):
@@ -255,7 +249,7 @@ func update_velocity_ground(wish_dir: Vector3):
 	
 	if speed != 0:
 		var control = max(STOP_SPEED, speed)
-		var drop = control * friction / ptr
+		var drop = control * friction / physicsTickRate
 		
 		# Scale the velocity based on friction
 		velocity *= max(speed - drop, 0) / speed
@@ -282,7 +276,7 @@ func  primary_fire_pressed() -> void:
 	if refire_timer >= 0:
 		return
 	%Player_cam/Shoot_sound.play()
-	refire_timer = floor(ptr * (1/%Weapon.fire_rate))
+	refire_timer = floor(physicsTickRate * (1/%Weapon.fire_rate))
 	match weapon_index:
 		2:
 			$"..".spawn_projectile.rpc(position, rotation + Vector3(0, PI/20,0), %Head.rotation.x + PI/20, team,  %Weapon.damage, %Weapon.projectile_speed, velocity, weapon_index)

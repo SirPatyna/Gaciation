@@ -1,22 +1,104 @@
-[gd_scene format=3 uid="uid://b8ckw7b72ktr2"]
+[gd_scene format=3 uid="uid://cy5i3knw3ftet"]
 
-[node name="Gamerules" type="Control"]
+[ext_resource type="Script" uid="uid://c6ewj825103sc" path="res://scripts/gamerules.gd" id="1_qlylv"]
+
+[node name="Gamerules" type="Control" unique_id=1305417858]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_qlylv")
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1664863339]
 layout_mode = 1
-anchors_preset = 6
+anchors_preset = 11
 anchor_left = 1.0
-anchor_top = 0.5
 anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -320.0
-offset_top = -540.0
-offset_bottom = 540.0
+anchor_bottom = 1.0
+offset_left = -280.0
 grow_horizontal = 0
 grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1391767638]
+layout_mode = 2
+
+[node name="maxAirJumpsContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1859554140]
+layout_mode = 2
+
+[node name="SpinBox" type="SpinBox" parent="MarginContainer/VBoxContainer/maxAirJumpsContainer" unique_id=165183758]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/maxAirJumpsContainer" unique_id=295103249]
+layout_mode = 2
+text = "Max air jumps"
+
+[node name="maxStaminaContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=403494565]
+layout_mode = 2
+
+[node name="SpinBox" type="SpinBox" parent="MarginContainer/VBoxContainer/maxStaminaContainer" unique_id=1539382131]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/maxStaminaContainer" unique_id=1864717072]
+layout_mode = 2
+text = "Max stamina"
+
+[node name="staminaPerJumpContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1555403035]
+layout_mode = 2
+
+[node name="SpinBox" type="SpinBox" parent="MarginContainer/VBoxContainer/staminaPerJumpContainer" unique_id=137337262]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/staminaPerJumpContainer" unique_id=1014491706]
+layout_mode = 2
+text = "Stamina used per jump"
+
+[node name="staminaRecoveryContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=12168377]
+layout_mode = 2
+
+[node name="SpinBox" type="SpinBox" parent="MarginContainer/VBoxContainer/staminaRecoveryContainer" unique_id=900728470]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/staminaRecoveryContainer" unique_id=472635781]
+layout_mode = 2
+text = "Stamina recovery per second"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=1154028588]
+layout_mode = 2
+
+[node name="maxTemperatureContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1293527551]
+layout_mode = 2
+
+[node name="SpinBox" type="SpinBox" parent="MarginContainer/VBoxContainer/maxTemperatureContainer" unique_id=169848795]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/maxTemperatureContainer" unique_id=99652554]
+layout_mode = 2
+text = "Max temperature"
+
+[node name="heatingRateContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=615228375]
+layout_mode = 2
+
+[node name="SpinBox" type="SpinBox" parent="MarginContainer/VBoxContainer/heatingRateContainer" unique_id=1536691358]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/heatingRateContainer" unique_id=302833319]
+layout_mode = 2
+text = "Heating per 10 ticks"
+
+[node name="coolingRateContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=516349233]
+layout_mode = 2
+
+[node name="SpinBox" type="SpinBox" parent="MarginContainer/VBoxContainer/coolingRateContainer" unique_id=360305939]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/coolingRateContainer" unique_id=1066238073]
+layout_mode = 2
+text = "Cooling per 10 ticks"
+
+[node name="Save" type="Button" parent="MarginContainer/VBoxContainer" unique_id=2122418204]
+layout_mode = 2
+text = "Save"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Save" to="." method="_on_save_pressed"]

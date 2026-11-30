@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dr8x76mxaxj8d" path="res://scripts/main_menu.gd" id="1_chr4d"]
 [ext_resource type="PackedScene" uid="uid://ce14rgv2ig27p" path="res://scenes/options.tscn" id="2_yl6p7"]
 [ext_resource type="PackedScene" uid="uid://c3mpiklbq0shb" path="res://scenes/basic_world.tscn" id="3_2u5mp"]
+[ext_resource type="PackedScene" uid="uid://cy5i3knw3ftet" path="res://scenes/gamerules.tscn" id="3_yb5uv"]
 
 [node name="Node" type="Node" unique_id=1436804049]
 script = ExtResource("1_chr4d")
@@ -98,6 +99,11 @@ vertical_alignment = 1
 [node name="Options" parent="Main_Menu" unique_id=1080602365 instance=ExtResource("2_yl6p7")]
 visible = false
 layout_mode = 1
+
+[node name="Gamerules" parent="Main_Menu" unique_id=1305417858 instance=ExtResource("3_yb5uv")]
+visible = false
+layout_mode = 1
+offset_left = 1600.0
 
 [node name="BasicWorld" parent="." unique_id=1488926323 instance=ExtResource("3_2u5mp")]
 

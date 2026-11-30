@@ -2,7 +2,8 @@ extends Node
 
 func _ready():
 	$Main_Menu/Panel/VBoxContainer/Host.grab_focus()
-	Engine.max_fps = 60
+	Engine.max_fps = 400
+	Engine.physics_ticks_per_second = 20
 
 const  Player = preload("res://scenes/FPScontroller/FPScontroller.tscn")
 const  PLAZMA_PROJECTILE = preload("res://weapons/plazma/pocisk_plazma.tscn")
@@ -17,8 +18,6 @@ var enet_peer = ENetMultiplayerPeer.new()
 @onready var ip = $"Main_Menu/Panel/VBoxContainer/HBoxContainer/ip"
 
 
-#I renamed "Load" to "Host", prolly should reconnect this, but it works for now
-#Done, cuz I reattached this script to the current top node from Main_Menu which was top node at the time
 func _on_host_pressed() -> void:
 	#get_tree().change_scene_to_file("res://scenes/basic_world.tscn")
 	$"Main_Menu".hide()
@@ -56,8 +55,11 @@ func _on_settings_toggled(toggled_on: bool) -> void:
 		$Main_Menu/Options.visible = false
 
 
-func _on_gamerules_toggled(_toggled_on: bool) -> void:
-	pass # Replace with function body.
+func _on_gamerules_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		$Main_Menu/Gamerules.visible = true
+	else:
+		$Main_Menu/Gamerules.visible = false
 
 
 func add_player(peer_id):

@@ -21,8 +21,6 @@ func _ready() -> void:
 	@warning_ignore("integer_division")
 	cross.position = Vector2(DisplayServer.screen_get_size().x/2,DisplayServer.screen_get_size().y * 0.44)
 	
-	$Panel.visible = ConfigFileHandler.load_settings("misc").interlace
-	
 	jump.max_value = player.max_air_jumps
 	stamina_meter.max_value = player.stamina_max
 
@@ -33,7 +31,22 @@ func _process(_delta: float) -> void:
 		templocal = LocalLib.round_to_dec((float(player.temperature)/100), 2)
 	temp.text = str(templocal)+"°"
 	if player.debug_on:
-		debug_info.text = "Debug: " + str(player.debug_on) + "\n Auto bhop: " + str(ConfigFileHandler.load_settings("misc").auto_bhop) + "\n Friction: " + str(player.friction) + "\n Max stamina: " + str(player.stamina_max) + "\n Stamina left: " + str(player.stamina) + "\n Stamina per jump: " + str(player.stamina_per_jump) + "\n Stamina recover: " + str(player.stamina_recover) + "\n Max air jumps: " + str(player.max_air_jumps) + "\n Air jumps left: " + str(player.air_jumps_left) + "\n Heat rate: " + str(player.heat_rate) + "\n Cool rate: " + str(player.cool_rate) + "\n Current temp: " + str(player.temperature) + "\n Delta: " + str(LocalLib.round_to_dec(_delta, 3)) + "\n Team: " + str(player.team) + "\n FPS: " + str(Engine.get_frames_per_second()) + "\n" + str(Engine.physics_ticks_per_second) 
+		debug_info.text = "Debug: " + str(player.debug_on) 
+		debug_info.text += "\n Auto bhop: " + str(ConfigFileHandler.load_settings("misc").autoBhop) 
+		debug_info.text += "\n Friction: " + str(player.friction) 
+		debug_info.text += "\n Max stamina: " + str(player.stamina_max) 
+		debug_info.text += "\n Stamina left: " + str(player.stamina) 
+		debug_info.text += "\n Stamina per jump: " + str(player.stamina_per_jump) 
+		debug_info.text += "\n Stamina recover: " + str(player.stamina_recover) 
+		debug_info.text += "\n Max air jumps: " + str(player.max_air_jumps) 
+		debug_info.text += "\n Air jumps left: " + str(player.air_jumps_left) 
+		debug_info.text += "\n Heat rate: " + str(player.heat_rate) 
+		debug_info.text += "\n Cool rate: " + str(player.cool_rate) 
+		debug_info.text += "\n Current temp: " + str(player.temperature) 
+		debug_info.text += "\n Delta: " + str(LocalLib.round_to_dec(_delta, 3)) 
+		debug_info.text += "\n Team: " + str(player.team) 
+		debug_info.text += "\n FPS: " + str(Engine.get_frames_per_second()) 
+		debug_info.text += "\n TPS" + str(Engine.physics_ticks_per_second) 
 		speed.text = str(LocalLib.round_to_dec(player.vell, player.round_to))+" m/s (hor)\n"+ str(LocalLib.round_to_dec(player.vely, player.round_to))+" m/s (ver)"
 	else:
 		debug_info.visible = false

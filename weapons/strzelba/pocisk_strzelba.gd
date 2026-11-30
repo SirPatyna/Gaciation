@@ -1,7 +1,7 @@
 extends CharacterBody3D
 
 @export var team = -1
-@onready var ptr = Engine.physics_ticks_per_second
+@onready var physicsTickRate = Engine.physics_ticks_per_second
 var initial_rotation: Vector3
 var direction: Vector3
 var add_speed: Vector3
@@ -31,7 +31,7 @@ func _physics_process(_delta: float) -> void:
 	if time_to_live == 0: self.queue_free()
 	
 	
-	var collision = move_and_collide(velocity / ptr)
+	var collision = move_and_collide(velocity / physicsTickRate)
 	
 	if position.y <= -50: self.queue_free()
 	

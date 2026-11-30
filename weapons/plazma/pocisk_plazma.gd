@@ -2,7 +2,7 @@ extends CharacterBody3D
 
 @export var team = -1
 const GRAVITY = 15.34
-@onready var ptr = Engine.physics_ticks_per_second
+@onready var physicsTickRate = Engine.physics_ticks_per_second
 var bounces_left:int = 3
 var initial_rotation: Vector3
 var direction: Vector3
@@ -35,9 +35,9 @@ func _physics_process(_delta: float) -> void:
 		sprite_change = false
 		$Sprite3D.scale = Vector3(7.5, 7.5, 7.5)
 		$Sprite3D.texture = sprite
-	if not is_on_floor(): velocity.y -= GRAVITY * 0.65 / ptr
+	if not is_on_floor(): velocity.y -= GRAVITY * 0.65 / physicsTickRate
 	
-	var collision = move_and_collide(velocity / ptr)
+	var collision = move_and_collide(velocity / physicsTickRate)
 	
 	if position.y <= -50: self.queue_free()
 	
